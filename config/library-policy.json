@@ -1,0 +1,5 @@
+{
+  "libraryName": "SETEC Central Library",
+  "loanPeriodDays": 7,
+  "fineRatePerDay": 0.5
+}

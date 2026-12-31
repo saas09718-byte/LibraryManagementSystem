@@ -1,0 +1,170 @@
+@import "tailwindcss";
+
+@theme {
+  /* Committed Shell — Botanical Pine-Slate */
+  --color-rail-bg: #0d2024;
+  --color-rail-surface: #142d33;
+  --color-rail-hover: #1a3840;
+  --color-rail-border: #1e3e47;
+  --color-rail-ink: #f3f6f5;
+  --color-rail-muted: #8faab0;
+  --color-rail-accent: #18b8a2;
+
+  /* Warm Mineral Paper Workspace Surfaces */
+  --color-canvas: #f4f5f2;
+  --color-surface: #ffffff;
+  --color-surface-subtle: #ecefea;
+  --color-surface-hover: #f8f9f7;
+
+  /* Warm Mineral Hairlines */
+  --color-border-subtle: #dfe3df;
+  --color-border-strong: #c5ccc6;
+
+  /* Typographic Ink Hierarchy */
+  --color-ink-primary: #112024;
+  --color-ink-secondary: #42555b;
+  --color-ink-muted: #64767c;
+
+  /* Primary Brand Action — Deep Archival Teal */
+  --color-brand: #0e5a68;
+  --color-brand-hover: #0a4652;
+  --color-brand-active: #073640;
+  --color-brand-soft: #e5f2f4;
+  --color-brand-ring: #127c8f;
+
+  /* Restrained Semantic Status Tokens */
+  --color-status-ok-bg: #ecfdf5;
+  --color-status-ok-border: #a7f3d0;
+  --color-status-ok-ink: #0b6649;
+
+  --color-status-warn-bg: #fffbeb;
+  --color-status-warn-border: #fde68a;
+  --color-status-warn-ink: #924f05;
+
+  --color-status-danger-bg: #fef2f2;
+  --color-status-danger-border: #fecaca;
+  --color-status-danger-ink: #a51d26;
+
+  --color-status-info-bg: #eef6fc;
+  --color-status-info-border: #b8dff5;
+  --color-status-info-ink: #184f73;
+
+  /* Typography */
+  --font-sans: var(--font-geist-sans), system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace;
+
+  /* Radii & Overlay Elevation */
+  --radius-control: 0.5rem;
+  --radius-card: 0.75rem;
+  --radius-overlay: 0.875rem;
+
+  --shadow-overlay: 0 24px 48px -12px rgba(13, 32, 36, 0.24), 0 4px 16px -4px rgba(13, 32, 36, 0.1);
+  --shadow-popover: 0 12px 28px -8px rgba(13, 32, 36, 0.16), 0 2px 6px -2px rgba(13, 32, 36, 0.08);
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+    background-color: var(--color-canvas);
+    color: var(--color-ink-primary);
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    background-color: var(--color-canvas);
+    color: var(--color-ink-primary);
+    font-family: var(--font-sans);
+    caret-color: var(--color-brand);
+    min-height: 100vh;
+  }
+
+  h1, h2, h3 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background-color: #cbe7ec;
+    color: #0b262d;
+  }
+
+  a {
+    text-underline-offset: 3px;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-brand-ring);
+    outline-offset: 2px;
+  }
+
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: #c5ccc6 transparent;
+  }
+
+  *::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  *::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  *::-webkit-scrollbar-thumb {
+    background-color: #c7cec8;
+    border-radius: 9999px;
+    border: 2px solid transparent;
+    background-clip: content-box;
+  }
+
+  *::-webkit-scrollbar-thumb:hover {
+    background-color: #9ba79e;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes slideInRight {
+  from { transform: translateX(24px); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+
+@keyframes fadeScaleIn {
+  from { transform: scale(0.985) translateY(4px); opacity: 0; }
+  to { transform: scale(1) translateY(0); opacity: 1; }
+}
+
+.animate-drawer-in {
+  animation: slideInRight 200ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.animate-popover-in {
+  animation: fadeScaleIn 160ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-drawer-in,
+  .animate-popover-in {
+    animation: none;
+  }
+}
+
+@media print {
+  @page { margin: 14mm; }
+  body { background: #ffffff !important; color: #000000 !important; }
+  .no-print { display: none !important; }
+  .print-only { display: block !important; }
+  .print-surface {
+    border: 1px solid #cbd5e1 !important;
+    box-shadow: none !important;
+    background: #ffffff !important;
+    padding: 0 !important;
+  }
+}

@@ -1,0 +1,84 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+model User {
+  userId       Int    @id @default(autoincrement()) @map("UserID")
+  username     String @unique @map("Username")
+  passwordHash String @map("PasswordHash")
+  role         String @map("Role")
+  loans        Loan[]
+
+  @@map("USERS")
+}
+
+model Category {
+  categoryId   Int    @id @default(autoincrement()) @map("CategoryID")
+  categoryName String @unique @map("CategoryName")
+  books        Book[]
+
+  @@map("CATEGORIES")
+}
+
+model Book {
+  bookId          Int          @id @default(autoincrement()) @map("BookID")
+  categoryId      Int          @map("CategoryID")
+  title           String       @map("Title")
+  author          String       @map("Author")
+  isbn            String       @unique @map("ISBN")
+  totalCopies     Int          @map("TotalCopies")
+  availableCopies Int          @map("AvailableCopies")
+  category        Category     @relation(fields: [categoryId], references: [categoryId], onDelete: Restrict)
+  loanDetails     LoanDetail[]
+
+  @@index([categoryId])
+  @@index([title])
+  @@map("BOOKS")
+}
+
+model Member {
+  memberId   Int    @id @default(autoincrement()) @map("MemberID")
+  memberName String @map("MemberName")
+  phone      String @map("Phone")
+  email      String @map("Email")
+  status     String @default("active") @map("Status")
+  loans      Loan[]
+
+  @@index([status])
+  @@map("MEMBERS")
+}
+
+model Loan {
+  loanId      Int          @id @default(autoincrement()) @map("LoanID")
+  userId      Int          @map("UserID")
+  memberId    Int          @map("MemberID")
+  loanDate    DateTime     @map("LoanDate")
+  dueDate     DateTime     @map("DueDate")
+  user        User         @relation(fields: [userId], references: [userId], onDelete: Restrict)
+  member      Member       @relation(fields: [memberId], references: [memberId], onDelete: Restrict)
+  loanDetails LoanDetail[]
+
+  @@index([memberId])
+  @@index([dueDate])
+  @@map("LOANS")
+}
+
+model LoanDetail {
+  loanDetailId Int       @id @default(autoincrement()) @map("LoanDetailID")
+  loanId       Int       @map("LoanID")
+  bookId       Int       @map("BookID")
+  returnDate   DateTime? @map("ReturnDate")
+  fineAmount   Decimal   @default(0) @map("FineAmount")
+  loan         Loan      @relation(fields: [loanId], references: [loanId], onDelete: Cascade)
+  book         Book      @relation(fields: [bookId], references: [bookId], onDelete: Restrict)
+
+  @@index([loanId])
+  @@index([bookId])
+  @@index([returnDate])
+  @@map("LOAN_DETAILS")
+}
